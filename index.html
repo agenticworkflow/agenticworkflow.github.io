@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow planner for agents and people | agenticworkflow</title>
+<meta name="description" content="Plan steps for agents, people and scripts. Finds loops and missing inputs, draws the flow, and exports Mermaid or JSON.">
+<link rel="canonical" href="https://agenticworkflow.github.io/">
+<meta property="og:title" content="Workflow planner for agents, people and scripts">
+<meta property="og:description" content="Plan steps for agents, people and scripts. Finds loops and missing inputs, draws the flow, and exports Mermaid or JSON.">
+<meta property="og:url" content="https://agenticworkflow.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b3a8f'/%3E%3Cpath d='M16 9v5M16 14L9 20M16 14l7 6' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M12 4h8v6h-8zM4 20h9v7H4zM19 20h9v7h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Workflow planner</h1>
+<div class="bar"><button type="button" id="share">Copy share link</button><button type="button" id="mermaid">Copy Mermaid</button><button type="button" id="json">Copy JSON</button><button type="button" id="svg">Download SVG</button></div>
+<p id="msg" role="status"></p>
+</header>
+<main>
+<section class="canvas" aria-labelledby="ftitle">
+<div class="over"><h2 id="ftitle"></h2><ul class="key" aria-label="Key"><li class="agent">Agent</li><li class="human">Human</li><li class="script">Script</li><li class="gate">Needs approval first</li></ul></div>
+<div id="draw" tabindex="0" role="region" aria-label="Flow diagram"></div>
+<div id="issues" aria-live="polite"></div>
+</section>
+<section class="edit" aria-label="Edit the workflow">
+<p class="how">Name what each step needs and makes. When the names match, the steps connect.</p>
+<div class="top"><div><label for="title">Workflow name</label><input type="text" id="title" maxlength="100"></div>
+<div><label for="given">Starting inputs, separated by commas</label><input type="text" id="given"></div></div>
+<ol id="steps"></ol>
+<div class="bar"><button type="button" id="add" class="main">Add a step</button><button type="button" id="clear">Start empty</button></div>
+<details id="imp"><summary>Open workflow JSON</summary><label for="paste">Workflow JSON</label><textarea id="paste" rows="7" spellcheck="false"></textarea><button type="button" id="load">Open it</button><p id="ierr" class="err" role="alert"></p></details>
+</section>
+</main>
+<footer><p>This plans a workflow. It doesn't run one. Your draft stays in this browser, and a share link holds the whole plan in its address, so anyone with the link can read it. Open source under MIT. <a href="https://github.com/agenticworkflow/agenticworkflow.github.io">Code and issues on GitHub</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

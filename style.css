@@ -1,0 +1,22 @@
+:root{--ink:#14204a;--soft:#4d587f;--blue:#1b3a8f;--board:#e3e9f7;--dot:#b9c5e4;--agent:#2451c7;--human:#b4460f;--script:#4a5a52;--sans:Verdana,"DejaVu Sans",Geneva,sans-serif;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:14.5px/1.55 var(--sans)}
+header{padding:16px 24px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;background:var(--blue);color:#fff}h1{font-size:1.35rem;margin:0 auto 0 0;letter-spacing:-.02em}#msg{width:100%;margin:0}#msg:empty{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:var(--ink);background:#fff;border:1px solid #6b79a8;border-radius:6px;padding:7px 12px;cursor:pointer}button:hover{background:#eef2fc}button:disabled{opacity:.45;cursor:default}.main{background:var(--blue);border-color:var(--blue);color:#fff}.main:hover{background:#122a6b}
+:focus-visible{outline:3px solid #d98200;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.canvas{background:var(--board) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/20px 20px;min-height:calc(100vh - 68px);position:sticky;top:0;max-height:100vh;display:flex;flex-direction:column}
+.over{padding:16px 24px 6px}h2{font-size:1.1rem;margin:0 0 8px;overflow-wrap:anywhere}.key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:0;font-size:.88rem}.key li:before{content:"";display:inline-block;width:20px;height:13px;margin-right:6px;vertical-align:-2px;background:#fff;border:2px solid var(--agent)}.key .human:before{border-color:var(--human);border-radius:7px}.key .script:before{border-color:var(--script);border-width:2px 5px}.key .gate:before{width:11px;height:11px;border-color:#8a5a00;background:#ffd45e;transform:rotate(45deg);margin:0 10px 0 4px;vertical-align:-1px}
+#draw{overflow:auto;flex:1;min-height:0;padding:0 8px}#draw svg{display:block;margin:auto;max-width:none}#draw p{padding:30px 16px;margin:0}
+#issues{background:#fff;border-top:1px solid var(--dot);padding:12px 24px;max-height:34vh;overflow:auto;flex:none}#issues p{margin:0}#issues ul{margin:0;padding:0;list-style:none}#issues li{padding:4px 0;overflow-wrap:anywhere}#issues b{color:#a3180f}#issues .warning b{color:#7a5200}#issues button{display:inline;border:0;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.edit{padding:16px 24px 30px;border-left:1px solid var(--dot)}.how{margin:0 0 14px;color:var(--soft)}
+label{display:block;font-size:.88rem;margin-bottom:3px}input[type=text],select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #6b79a8;border-radius:6px;padding:7px 9px}select{height:38px}
+.top{display:grid;gap:10px;margin-bottom:18px}
+#steps{list-style:none;padding:0;margin:0 0 14px}#steps>li{border-left:7px solid var(--agent);padding:4px 0 6px 16px;margin-bottom:24px;scroll-margin:20px}#steps>li.human{border-color:var(--human)}#steps>li.script{border-color:var(--script)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;margin-bottom:9px}.r.h{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ck{display:flex;gap:8px;align-items:center;margin:0;font-size:.95rem}.ck input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--blue)}.ck span{overflow-wrap:anywhere;min-width:0}
+.low{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.low .bar button{padding:4px 9px;font-size:.88rem}
+details{margin-top:8px}summary{cursor:pointer;font-size:.92rem}details .ck{padding:4px 0 0 16px}#imp{margin-top:20px}#imp label{margin-top:10px}#imp textarea{margin-bottom:8px;font-family:ui-monospace,Menlo,Consolas,monospace}.err{color:#a3180f}.err:empty{display:none}
+footer{padding:10px 24px 34px;color:var(--soft);border-top:1px solid var(--dot)}footer p{max-width:95ch}a{color:var(--blue)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.canvas{position:static;min-height:0;max-height:none}#draw{max-height:75vh}.edit{border:0}}
+@media(max-width:520px){header,.over,#issues,.edit,footer{padding-left:16px;padding-right:16px}header .bar{width:100%}header .bar button{flex:1 1 40%}.r.h{grid-template-columns:minmax(0,1fr)}}
