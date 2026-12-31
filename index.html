@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://agenticworkflow.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b3a8f'/%3E%3Cpath d='M16 9v5M16 14L9 20M16 14l7 6' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M12 4h8v6h-8zM4 20h9v7H4zM19 20h9v7h-9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>agenticworkflow</strong> <span>Plan who does what when agents, people and scripts share a job.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/agenticworkflow/agenticworkflow.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header>
 <h1>Workflow planner</h1>
 <div class="bar"><button type="button" id="share">Copy share link</button><button type="button" id="mermaid">Copy Mermaid</button><button type="button" id="json">Copy JSON</button><button type="button" id="svg">Download SVG</button></div>
@@ -33,6 +41,36 @@
 <details id="imp"><summary>Open workflow JSON</summary><label for="paste">Workflow JSON</label><textarea id="paste" rows="7" spellcheck="false"></textarea><button type="button" id="load">Open it</button><p id="ierr" class="err" role="alert"></p></details>
 </section>
 </main>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is an agent workflow?</h2><div>
+<p class="gd-lead">Some jobs pass through several hands: an AI agent drafts, a person approves and a script publishes. A workflow is the written plan for that. It says who owns each step, what the step needs, what it makes, and where someone must say yes before work goes on.</p>
+<p>You list the steps here and the page draws the diagram. It connects steps by matching names, so if one makes a “draft” and another needs a “draft”, an arrow appears. If a step needs something nobody makes, you see the gap before you build anything.</p>
+<h3>Who it’s for</h3>
+<ul><li>Teams adding an agent to an existing process</li><li>People writing a brief for a developer</li><li>Anyone who needs to show where human approval sits</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>List starting inputs</h3><p>Name what exists before the first step, such as “release notes”.</p></li>
+<li><h3>Add the steps</h3><p>Give each one an owner, what it needs and what it makes.</p></li>
+<li><h3>Mark approvals</h3><p>Tick “Needs approval first” wherever a person must agree before the step runs.</p></li>
+<li><h3>Fix the gaps, then share</h3><p>Missing inputs and loops are listed under the diagram. Export Mermaid, SVG or JSON, or copy a link.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>Catching a missing input</h3><p class="gd-l">You enter</p><pre tabindex="0">Start with: topic list
+1. Write draft (agent), makes “draft”
+2. Approve (human), needs “draft, budget”
+3. Send (script), needs “approved draft”</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">“Approve” needs “budget”, but no step makes it and it isn’t a starting input.</pre><p>Add “budget” to the starting inputs, or add a step that makes it.</p></div>
+<div class="gd-ex"><h3>Putting the diagram in a README</h3><p class="gd-l">You enter</p><pre tabindex="0">Copy Mermaid</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">flowchart TD
+  n1["Write draft&lt;br/&gt;agent"]
+  n2(["Approve&lt;br/&gt;human"])
+  n1 --&gt;|"draft"| n2</pre><p>GitHub draws Mermaid code blocks as diagrams.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Does it run the workflow?</h3>
+<p>No. It is a planning page. Use the diagram or JSON as a guide when you build the real thing.</p>
+<h3>Can a step branch with “if” conditions?</h3>
+<p>Not yet. Every connected step is treated as one that will run. Write the condition into the step’s name if you need to show it.</p>
+<h3>Who can see my plan?</h3>
+<p>It stays in your browser until you share it. A share link contains the whole plan, so anyone with the link can read it.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>This plans a workflow. It doesn't run one. Your draft stays in this browser, and a share link holds the whole plan in its address, so anyone with the link can read it. Open source under MIT. <a href="https://github.com/agenticworkflow/agenticworkflow.github.io">Code and issues on GitHub</a></p></footer>
 <script type="module" src="app.js"></script>
 </body>
